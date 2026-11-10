@@ -1230,6 +1230,9 @@ body.task-dragging, body.task-dragging * { cursor: grabbing !important; user-sel
   /* ================= Constants ================= */
   // バージョン：新しい機能を足したら先頭に追加して上げる
   const CHANGELOG = [
+    { v: '1.15', date: '2026-11-10', items: [
+      '自分の終日の予定もワイン色に',
+    ] },
     { v: '1.14', date: '2026-11-05', items: [
       'カレンダーのタスクをワイン色に。タスクをドラッグして作った予定もワイン色',
     ] },
@@ -1677,7 +1680,8 @@ function cleanupLegacy_() {
     const own = isOwnEv(e);
     const ty = own ? evTypeOf(e.type) : null;
     const cat = own ? (GCOLORS[e.evColor] || (ty && GCOLORS[ty.colorId])) : null;
-    const c = own && e.type === 'task' ? '#7a1f3d' : cat ? cat.hex : calColor(e.cal); // タスクから作った予定はワイン
+    // タスクから作った予定と、自分の終日の予定はワイン
+    const c = own && (e.type === 'task' || e.allDay) ? '#7a1f3d' : cat ? cat.hex : calColor(e.cal);
     return { c, own, style: `background:${c};color:${inkOn(c)}` };
   }
   const findTask = id => db.tasks.find(t => t.id === id);
