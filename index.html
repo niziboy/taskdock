@@ -1209,6 +1209,10 @@ body.task-dragging, body.task-dragging * { cursor: grabbing !important; user-sel
             <input type="file" id="import-file" accept="application/json,.json" hidden>
           </div>
         </div>
+        <div class="io-row">
+          <div class="io-text"><b>重複したタスクをまとめる</b><span>同じ名前・同じ日のタスクが何件もあるとき、1件だけ残して消します。Google のタスクからも消えます。</span></div>
+          <div class="io-btns"><button class="btn btn-outline btn-sm" data-action="tasks-dedupe">まとめる</button></div>
+        </div>
         <div class="danger-zone">
           <p>すべてのタスク・メモ・プロジェクト・振り返り記録を削除します。元に戻せません。</p>
           <button class="btn btn-danger" data-action="wipe">全データを削除</button>
@@ -1230,6 +1234,11 @@ body.task-dragging, body.task-dragging * { cursor: grabbing !important; user-sel
   /* ================= Constants ================= */
   // バージョン：新しい機能を足したら先頭に追加して上げる
   const CHANGELOG = [
+    { v: '1.16', date: '2026-12-11', items: [
+      'Google で繰り返し設定にしたタスクが何件も増えてしまう問題を修正',
+      '「いつかやる」（日付なし）のタスクも、携帯と Mac で共有されるように',
+      'Settings に「重複したタスクをまとめる」を追加',
+    ] },
     { v: '1.15', date: '2026-11-10', items: [
       '自分の終日の予定もワイン色に',
     ] },
@@ -1445,17 +1454,29 @@ function stripTag_(notes) {
 
 function listTasks_(from, to) {
   var out = [];
-  var token = null;
-  do {
-    var opts = { dueMin: from + 'T00:00:00.000Z', dueMax: to + 'T23:59:59.000Z', showCompleted: true, showHidden: true, maxResults: 100 };
-    if (token) opts.pageToken = token;
-    var res = Tasks.Tasks.list(TASKLIST, opts);
-    (res.items || []).forEach(function (t) {
-      if (!t.due || t.deleted) return;
-      out.push({ id: t.id, tag: tagFromNotes_(t.notes), title: t.title || '', date: t.due.slice(0, 10), desc: stripTag_(t.notes), done: t.status === 'completed' });
-    });
-    token = res.nextPageToken;
-  } while (token);
+  var seen = {};
+  function add(t) {
+    if (!t || t.deleted || seen[t.id]) return;
+    seen[t.id] = 1;
+    out.push({ id: t.id, tag: tagFromNotes_(t.notes), title: t.title || '', date: t.due ? t.due.slice(0, 10) : null, desc: stripTag_(t.notes), done: t.status === 'completed' });
+  }
+  function each(opts, keep) {
+    var token = null;
+    do {
+      var o = { maxResults: 100 };
+      Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+      if (token) o.pageToken = token;
+      var res = Tasks.Tasks.list(TASKLIST, o);
+      (res.items || []).forEach(function (t) { if (keep(t)) add(t); });
+      token = res.nextPageToken;
+    } while (token);
+  }
+  // 日付のあるタスク（期間内）
+  each({ dueMin: from + 'T00:00:00.000Z', dueMax: to + 'T23:59:59.000Z', showCompleted: true, showHidden: true }, function (t) { return !!t.due; });
+  // 日付のないタスク（いつかやる）：未完了はすべて、完了は最近のものだけ
+  each({ showCompleted: false }, function (t) { return !t.due; });
+  var since = new Date(dayStart_(from).getTime() - 14 * 86400000).toISOString();
+  each({ showCompleted: true, showHidden: true, completedMin: since }, function (t) { return !t.due && t.status === 'completed'; });
   return out;
 }
 
@@ -1573,11 +1594,25 @@ function push_(req) {
 
   (req.upserts || []).forEach(function (u) {
     try {
-      var body = { title: u.title, notes: notesWithTag_(u.desc, u.taskId), due: u.date + 'T00:00:00.000Z', status: u.done ? 'completed' : 'needsAction' };
+      var body = { title: u.title, status: u.done ? 'completed' : 'needsAction' };
+      if (u.date) body.due = u.date + 'T00:00:00.000Z';
+      else if (u.eventId) body.due = null;
       if (!u.done) body.completed = null;
+      // Google で作られたタスク（繰り返しなど）は、メモ欄に目印を書き込まない（書くと Google が複製を作るため）
+      if (!u.keepNotes) body.notes = notesWithTag_(u.desc, u.taskId);
       var t = null;
-      if (u.eventId) { try { t = Tasks.Tasks.patch(body, TASKLIST, u.eventId); } catch (err) { t = null; } }
-      if (!t) t = Tasks.Tasks.insert(body, TASKLIST);
+      if (u.eventId) {
+        try { t = Tasks.Tasks.patch(body, TASKLIST, u.eventId); }
+        catch (err) {
+          if (!/not ?found|404|deleted/i.test(String((err && err.message) || err))) throw err; // 見つからないときだけ作り直す
+          t = null;
+        }
+      }
+      if (!t) {
+        body.notes = notesWithTag_(u.desc, u.taskId);
+        if (!u.date) delete body.due;
+        t = Tasks.Tasks.insert(body, TASKLIST);
+      }
       results.push({ taskId: u.taskId, eventId: t.id, ok: true });
     } catch (err) {
       results.push({ taskId: u.taskId, ok: false, error: String((err && err.message) || err) });
@@ -2982,7 +3017,7 @@ function cleanupLegacy_() {
     const m = title.match(/^\s*[✓✔☑]️?\s*/);
     if (m) { c = true; title = title.slice(m[0].length); }
     if (typeof ev.done === 'boolean') c = ev.done; // Google のタスクの完了チェック
-    return { t: title.trim() || '（無題）', d: ev.date, c };
+    return { t: title.trim() || '（無題）', d: ev.date || null, c };
   }
 
   // --- Google の予定（表示用） ---
@@ -3082,7 +3117,8 @@ function cleanupLegacy_() {
         if (!cand.gEventId) {
           t = cand;
           t.gEventId = ev.id;
-          t.gSync = { t: R.t, d: R.d, c: R.c }; // h/p/w が無いので次の送信で TASKDOCK 側の内容に揃う
+          t.gSync = { ...gSnap(t), t: R.t, d: R.d, c: R.c }; // 結び直すだけでは送り返さない
+          t.gTagged = true;
           byEvent.set(ev.id, t);
         } else if (cand.gEventId !== ev.id) {
           gcal.pendingDeletes.push(ev.id); // 同じタスクの重複予定 → 削除
@@ -3103,7 +3139,9 @@ function cleanupLegacy_() {
           status: 'pending',
           scheduledDate: R.d, order: nextOrder(R.d), completedAt: null, createdAt: new Date().toISOString(),
           gEventId: ev.id,
+          gExt: !ev.tag, // Google で作られたタスク（繰り返しなど）→ メモ欄に目印を書かない
         };
+        nt.gTagged = !!ev.tag && nt.id === ev.tag;
         if (R.c) setCompleted(nt, true);
         nt.gSync = { ...gSnap(nt), t: R.t, d: R.d, c: R.c }; // 取り込んだだけで送り返さない
         db.tasks.push(nt);
@@ -3114,6 +3152,8 @@ function cleanupLegacy_() {
 
       // 項目ごとに 3-way マージ：Google 側だけが変わった項目を反映
       seen.add(ev.id);
+      t.gTagged = !!ev.tag && ev.tag === t.id;
+      if (!ev.tag) t.gExt = true;
       const S = t.gSync || {};
       const L = gSnap(t);
       const patch = {};
@@ -3131,7 +3171,7 @@ function cleanupLegacy_() {
     db.tasks.forEach(t => {
       if (!t.gEventId || seen.has(t.gEventId)) return;
       const sd = t.gSync && t.gSync.d;
-      if (!sd || sd < range.from || sd > range.to) return;
+      if (sd ? (sd < range.from || sd > range.to) : (!t.gSync || t.status === 'completed')) return; // 日付なしは未完了だけ（完了は古いと取得しないため）
       if (snapKey(gSnap(t)) !== snapKey(t.gSync)) { delete t.gEventId; delete t.gSync; } // 手元で編集済み → 作り直す
       else stats.removed.push(t);
     });
@@ -3158,14 +3198,17 @@ function cleanupLegacy_() {
     const upserts = [], unlink = [];
     const deletes = [...gcal.pendingDeletes];
     db.tasks.forEach(t => {
-      if (!t.scheduledDate) { // 「いつかやる」に移したら Google からは消す
-        if (t.gEventId) { deletes.push(t.gEventId); unlink.push(t.id); }
-        return;
+      if (!t.gEventId && t.scheduledDate && t.scheduledDate < range.from) return; // 古い履歴は送らない
+      if (!t.gEventId && !t.scheduledDate && t.status === 'completed') return;   // 完了済みの「いつかやる」は送らない
+      const L = gSnap(t), S = t.gSync || {};
+      if (t.gEventId) {
+        // Google で作られたタスクは、タイトル・日付・完了が変わったときだけ送る
+        const same = t.gExt ? ['t', 'd', 'c'].every(f => (L[f] ?? null) === (S[f] ?? null)) : snapKey(L) === snapKey(t.gSync);
+        if (same) return;
       }
-      if (!t.gEventId && t.scheduledDate < range.from) return; // 古い履歴は送らない
-      const L = gSnap(t);
-      if (t.gEventId && snapKey(L) === snapKey(t.gSync)) return;
-      upserts.push({ taskId: t.id, eventId: t.gEventId || null, title: gEventTitle(t), date: t.scheduledDate, desc: gDesc(t), done: t.status === 'completed', snap: L });
+      // メモ欄（目印）を書き直すのは、TASKDOCK で作ったタスクの初回・プロジェクトや作業種類が変わったときだけ
+      const keepNotes = !!t.gEventId && (!!t.gExt || (!!t.gTagged && L.p === S.p && L.w === S.w));
+      upserts.push({ taskId: t.id, eventId: t.gEventId || null, title: gEventTitle(t), date: t.scheduledDate || null, desc: gDesc(t), done: t.status === 'completed', keepNotes, snap: L });
     });
     return { upserts, deletes: [...new Set(deletes)], unlink };
   }
@@ -3183,8 +3226,10 @@ function cleanupLegacy_() {
         const item = batch.find(u => u.taskId === r.taskId);
         const t = findTask(r.taskId);
         if (!t) { gcal.pendingDeletes.push(r.eventId); return; } // 送信中に削除された
+        if (t.gEventId !== r.eventId) t.gExt = false; // 作り直した（新しく入れた）ものは TASKDOCK のタスク
         t.gEventId = r.eventId;
         t.gSync = item.snap;
+        if (!item.keepNotes) t.gTagged = true;
       });
       const del = new Set(res.deleted || []);
       gcal.pendingDeletes = gcal.pendingDeletes.filter(id => !del.has(id));
@@ -3356,6 +3401,28 @@ function cleanupLegacy_() {
     } finally {
       btn.disabled = false; btn.textContent = '接続';
     }
+  }
+
+  // --- 重複したタスクをまとめる（同じ名前・同じ日） ---
+  function dedupeTasks() {
+    const groups = {};
+    db.tasks.forEach(t => { const k = `${t.title.trim()}|${t.scheduledDate || ''}`; (groups[k] = groups[k] || []).push(t); });
+    const extra = [];
+    Object.values(groups).filter(g => g.length > 1).forEach(g => {
+      // 残すのは：未完了のもの → いちばん古いもの
+      const keep = [...g].sort((a, b) => (a.status === 'completed') - (b.status === 'completed') || String(a.createdAt).localeCompare(String(b.createdAt)))[0];
+      g.forEach(t => { if (t !== keep) extra.push(t); });
+    });
+    if (!extra.length) { toast('重複しているタスクはありません'); return; }
+    const nGroups = Object.values(groups).filter(g => g.length > 1).length;
+    if (!confirm(`同じ名前・同じ日のタスクが ${nGroups} 組あり、余分が ${extra.length} 件あります。\n1件ずつ残して、余分を TASKDOCK と Google のタスクから消します。よろしいですか？`)) return;
+    const ids = new Set(extra.map(t => t.id));
+    extra.forEach(t => { if (t.gEventId) gcal.pendingDeletes.push(t.gEventId); });
+    db.tasks = db.tasks.filter(t => !ids.has(t.id));
+    saveG();
+    persist('tasks');
+    renderAll();
+    toast(`重複していたタスク ${extra.length} 件を消しました`);
   }
 
   // --- データの書き出し・読み込み ---
@@ -3878,6 +3945,7 @@ function cleanupLegacy_() {
       case 'link-del': links = links.filter(l => l.id !== el.dataset.lid); saveLinks(); renderLinks(); break;
       case 'link-add': addLink(); break;
       case 'data-export': exportData(); break;
+      case 'tasks-dedupe': dedupeTasks(); break;
       case 'data-import': $('#import-file').value = ''; $('#import-file').click(); break;
       case 'show-changelog': switchTab('settings'); requestAnimationFrame(() => window.scrollTo(0, $('#changelog-card').getBoundingClientRect().top + window.scrollY - 72)); break;
       case 'g-code-connect': gConnectByCode(); break;

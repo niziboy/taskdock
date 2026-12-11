@@ -1,5 +1,5 @@
 // TASKDOCK service worker：ネットにつながる時は常に最新を取り、つながらない時だけ保存済みの画面を出す
-const CACHE = 'taskdock-v1';
+const CACHE = 'taskdock-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   // Google（Apps Script）や天気 API など、ほかのサイトへの通信はそのまま通す
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' }) // ブラウザの一時保存を使わず、毎回サーバーに新しい版がないか確かめる
       .then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
         return res;
