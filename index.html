@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f6f6">
+<meta name="theme-color" content="#f7f6f3">
 <title>TASKDOCK</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -912,6 +912,171 @@ body.task-dragging, body.task-dragging * { cursor: grabbing !important; user-sel
 @media (max-width: 400px) {
   .composer-hint { display: none; }
 }
+/* ==========================================================
+   v1.19 テーマ：モノ・エディトリアル
+   （白と黒だけ。細い線で区切り、大きな細い数字。色は赤い点ひとつ）
+   ========================================================== */
+:root {
+  --bg: #f7f6f3;
+  --paper: #fdfcfa;
+  --ink: #111111;
+  --ink-soft: #6f6c66;
+  --line: #dedbd5;
+  --accent: #e2431e;
+  --pri-50: #ecebe7;
+  --pri-100: #e2e0db;
+  --pri-500: #111111;
+  --pri-600: #000000;
+  --lemon-100: #ecebe7;
+  --lemon-500: #8a8780;
+  --lemon-700: #111111;
+  --gray-50: #f1f0ec;
+  --gray-100: #ebe9e4;
+  --gray-200: #dedbd5;
+  --gray-300: #c9c5be;
+  --gray-400: #a29e96;
+  --gray-500: #85817a;
+  --gray-600: #6f6c66;
+  --gray-700: #3d3b37;
+  --green-500: #111111;
+  --green-600: #000000;
+  --red-500: #e2431e;
+  --border: var(--line);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-pop: 0 0 0 1px var(--ink), 0 18px 40px -16px rgba(0,0,0,.25);
+  --ring: 0 0 0 1px var(--ink);
+  --latin: 'Helvetica Neue', 'Inter', Arial, sans-serif;
+}
+body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-serif; letter-spacing: .02em; }
+.num, .hero-big, .wx-temp, .sch-time, .cal-num, .cal-title { font-family: var(--latin); }
+
+/* ヘッダー：下に黒い線一本 */
+.header { border-bottom: 1px solid var(--ink); }
+.header::before { background: rgba(247,246,243,.92); }
+.brand-mark { border-radius: 0; background: var(--ink); }
+.brand-name { font-family: var(--latin); font-weight: 700; letter-spacing: .28em; font-size: 12px; }
+.brand-ver { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 0; font-family: var(--latin); }
+.nav { gap: 0; }
+.nav-btn {
+  border-radius: 0; padding: 6px 12px; font-family: var(--latin); font-size: 11px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--gray-500); position: relative;
+}
+@media (hover: hover) { .nav-btn:hover { background: none; color: var(--ink); } }
+.nav-btn.active { background: none; color: var(--ink); font-weight: 700; }
+.nav-btn.active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--ink); }
+.sync-btn { border-radius: 0; }
+.notif-badge { background: var(--accent); }
+
+/* カード：箱をやめて、上に黒い線を引くだけ */
+.card, .notes {
+  background: transparent; border: none; border-top: 1px solid var(--ink); border-radius: 0;
+  box-shadow: none; padding: 14px 0 6px; margin-bottom: 26px;
+}
+.card.flush { padding: 0; }
+.side { gap: 26px; }
+.side > .card { margin-bottom: 0; }
+.tg, .modal, .notif-panel, .popover, .menu { border-radius: 2px; }
+.modal, .notif-panel { background: var(--paper); box-shadow: var(--shadow-pop); }
+.modal-head h3 { font-weight: 700; }
+.task, .sale-row, .note { background: transparent; }
+.task { padding: 11px 2px; border-bottom: 1px solid var(--line); }
+.task:hover, .note:hover, button.sec-head:hover { background: rgba(0,0,0,.025); }
+.task-list { border-top: 1px solid var(--line); }
+.sec-head { padding: 10px 2px; }
+.list-empty, .empty { color: var(--gray-500); }
+.empty-icon { background: none; border: 1px solid var(--line); color: var(--gray-500); }
+.notif-item.unread { background: rgba(226,67,30,.05); }
+.notif-item.unread::before { background: var(--accent); }
+
+/* 小見出し：小さく字間をあける */
+.schedule-title, .notes-title, .sec-head, .hero-greet {
+  font-size: 11px; font-weight: 700; letter-spacing: .2em;
+}
+.hero-greet { color: var(--gray-500); font-weight: 500; }
+.schedule-count, .notes-count, .sec-count, .sec-date { font-family: var(--latin); letter-spacing: .06em; }
+
+/* いちばん上：大きな細い日付 */
+.hero { padding-top: 16px; }
+.hero .hero-date { display: flex; align-items: flex-end; gap: 14px; margin-top: 6px; }
+#hero-date { display: flex; align-items: flex-end; gap: 14px; }
+.hd-num { font-family: var(--latin); font-size: 84px; font-weight: 200; line-height: .82; letter-spacing: -.05em; margin-left: -4px; }
+.hd-side { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; font-family: var(--latin); }
+.hd-side b { font-size: 12px; font-weight: 700; letter-spacing: .24em; }
+.hd-side small { font-size: 11px; font-weight: 400; color: var(--gray-500); letter-spacing: .14em; }
+.hero .pill-today { margin-left: auto; margin-bottom: 6px; }
+.weather { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.wx-temp { font-weight: 300; }
+
+/* ボタン：黒い四角と、細い枠 */
+.btn { border-radius: 2px; font-weight: 600; letter-spacing: .06em; }
+.btn-primary { background: var(--ink); }
+.btn-primary:hover { background: #000; }
+.btn-primary:not(.btn-sm):not(.btn-xs)::after { content: '→'; font-family: var(--latin); font-weight: 400; margin-left: 2px; transition: transform var(--ease); }
+.btn-primary:hover::after { transform: translateX(2px); }
+.btn-outline { background: transparent; border: 1px solid var(--ink); color: var(--ink); box-shadow: none; }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.btn-danger { background: var(--accent); }
+.icon-btn { border-radius: 0; }
+.pill, .sch-badge { border-radius: 0; background: transparent; border: 1px solid currentColor; color: var(--gray-600); font-family: var(--latin); letter-spacing: .08em; }
+.pill-today { border-color: var(--ink); color: var(--ink); }
+.tag, .sch-chip { border-radius: 2px; }
+.notif-chip { border-radius: 0; background: none; padding: 2px 0; margin-right: 10px; color: var(--accent); }
+.notif-chip:hover { background: none; text-decoration: underline; }
+.shiitake-mini a { border-radius: 0; padding-left: 0; }
+
+/* 入力欄：下線だけ */
+.input, .select { border-radius: 0; border: none; border-bottom: 1px solid var(--gray-300); background-color: transparent; }
+.input:focus, .select:focus { border-color: var(--ink); box-shadow: none; }
+.composer { border-radius: 0; background: transparent; border: none; border-bottom: 1px solid var(--gray-300); padding-left: 0; }
+.composer:focus-within { background: transparent; border-color: var(--ink); box-shadow: none; }
+.card.quick { border-top: none; border-bottom: 1px solid var(--line); padding: 4px 0 8px; margin-bottom: 30px; }
+.quick:focus-within { box-shadow: none; border-color: var(--ink); }
+.quick-icon { background: none; border: 1px solid var(--ink); color: var(--ink); border-radius: 50%; }
+
+/* チェック：黒い丸 */
+.check { width: 16px; height: 16px; border: 1px solid var(--ink); }
+.task.done .check { background: var(--ink); border-color: var(--ink); }
+.progress { height: 2px; background: var(--line); border-radius: 0; }
+.progress > i, .progress.full > i { background: var(--ink); border-radius: 0; }
+
+/* 予定 */
+.sch-item { border-radius: 0; border-bottom: 1px solid var(--line); padding: 9px 2px; }
+.sch-item + .sch-item { margin-top: 0; }
+.sch-item.now { background: none; }
+.sch-item.now .sch-badge { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sch-item.next .sch-badge { color: var(--ink); }
+.sch-time { font-weight: 500; }
+
+/* カレンダー：方眼のように細い線 */
+.cal-seg { background: none; border: 1px solid var(--ink); border-radius: 0; padding: 0; }
+.cal-seg button { border-radius: 0; font-family: var(--latin); letter-spacing: .08em; }
+.cal-seg button.active { background: var(--ink); color: #fff; box-shadow: none; }
+.cal-grid { background: var(--line); border: 1px solid var(--line); }
+.cal-cell { border: none; border-radius: 0; background: var(--bg); }
+.cal-cell:hover { background: var(--paper); }
+.cal-cell.other { background: var(--gray-50); }
+.cal-cell.today { background: var(--paper); }
+.cal-cell.sel { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.cal-num { font-weight: 400; border-radius: 0; }
+.cal-cell.today .cal-num { border-radius: 0; background: var(--ink); }
+.cal-dow { font-family: var(--latin); letter-spacing: .14em; }
+.cal-dots i.on { background: var(--ink); }
+
+/* トースト */
+.toast { border-radius: 2px; }
+.toast button { border-radius: 0; }
+
+@media (max-width: 768px) {
+  .nav {
+    background: rgba(247,246,243,.96); border-top: 1px solid var(--ink);
+  }
+  .nav-btn { font-size: 9px; letter-spacing: .1em; padding: 5px 0; }
+  .nav-btn.active::after { left: calc(50% - 10px); right: auto; width: 20px; bottom: 0; }
+  .card, .notes { margin-bottom: 22px; }
+  .hd-num { font-size: 72px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
@@ -1238,6 +1403,20 @@ body.task-dragging, body.task-dragging * { cursor: grabbing !important; user-sel
   /* ================= Constants ================= */
   // バージョン：新しい機能を足したら先頭に追加して上げる
   const CHANGELOG = [
+    { v: '1.20', date: '2026-12-20', items: [
+      'Google カレンダーのタスクのメモ欄を「td:…」の記号から「TASKDOCK」に（Google 側のスクリプトの更新が必要）',
+      'Google で作った繰り返しのタスクが、TASKDOCK から何件も複製される問題を修正',
+      '同じ名前・同じ日のタスクが Google に何件もあるとき、TASKDOCK が作った複製を自動でまとめる',
+    ] },
+    { v: '1.19', date: '2026-12-20', items: [
+      '見た目をモノクロの雑誌風に：白と黒だけ、細い線で区切る、色は赤い点だけ',
+      '今日の日付を大きな細い数字で表示',
+      'カレンダーを方眼のような細い線に',
+    ] },
+    { v: '1.18', date: '2026-12-20', items: [
+      '見た目を一新：クリーム色の背景、角の丸いカード、黒いピル型ボタン（黄色の丸い矢印つき）',
+      '文字を丸ゴシックに。ヘッダーと携帯の下のメニューを浮いた丸いバーに',
+    ] },
     { v: '1.17', date: '2026-12-11', items: [
       '携帯：カレンダーを左右にスワイプして、前後の日・4日・月に移動',
     ] },
@@ -1446,17 +1625,26 @@ function noon_(s) { return Utilities.parseDate(s + ' 12:00', tz_(), 'yyyy-MM-dd 
 // タスクを書き込むカレンダー = メインのカレンダー
 function taskCalendar_() { return CalendarApp.getDefaultCalendar(); }
 
-// タスクのメモ欄の最後に TASKDOCK の ID を残しておく（つなぎ直し用）
+// TASKDOCK で作ったタスクは、メモ欄の最後に「TASKDOCK」と書いておく（目印）
+// 以前は「td:ID」と書いていた。読むときはどちらも目印として扱う
+var SCRIPT_VERSION = 2;
+var TD_MARK = 'TASKDOCK';
 function nl_() { return String.fromCharCode(10); }
-function tagFromNotes_(notes) {
+function tagFromNotes_(notes) { // 以前の目印（td:ID）の ID
   var i = (notes || '').lastIndexOf('td:');
   if (i < 0) return null;
   return notes.slice(i + 3).split(nl_())[0].trim() || null;
 }
-function notesWithTag_(desc, id) { return (desc ? desc + nl_() + nl_() : '') + 'td:' + id; }
+function endsWithMark_(s) { return s === TD_MARK || s.slice(-(TD_MARK.length + 1)) === nl_() + TD_MARK; }
+function isTd_(notes) { var s = (notes || '').trim(); return !!tagFromNotes_(s) || endsWithMark_(s); }
+function notesWithTag_(desc) { return (desc ? desc + nl_() + nl_() : '') + TD_MARK; }
 function stripTag_(notes) {
-  var i = (notes || '').lastIndexOf('td:');
-  return i < 0 ? (notes || '') : notes.slice(0, i).trim();
+  var s = notes || '';
+  var i = s.lastIndexOf('td:');
+  if (i >= 0) s = s.slice(0, i);
+  s = s.trim();
+  if (endsWithMark_(s)) s = s.slice(0, s.length - TD_MARK.length).trim();
+  return s;
 }
 
 function listTasks_(from, to) {
@@ -1465,7 +1653,7 @@ function listTasks_(from, to) {
   function add(t) {
     if (!t || t.deleted || seen[t.id]) return;
     seen[t.id] = 1;
-    out.push({ id: t.id, tag: tagFromNotes_(t.notes), title: t.title || '', date: t.due ? t.due.slice(0, 10) : null, desc: stripTag_(t.notes), done: t.status === 'completed' });
+    out.push({ id: t.id, tag: tagFromNotes_(t.notes), td: isTd_(t.notes), title: t.title || '', date: t.due ? t.due.slice(0, 10) : null, desc: stripTag_(t.notes), done: t.status === 'completed' });
   }
   function each(opts, keep) {
     var token = null;
@@ -1491,7 +1679,7 @@ function ping_() {
   var cal = taskCalendar_();
   var def = CalendarApp.getDefaultCalendar();
   Tasks.Tasklists.list({ maxResults: 1 }); // Tasks API が有効か確認
-  return { ok: true, calendarId: TASK_SOURCE, account: def.getName(), scriptTimeZone: tz_(), calendarTimeZone: def.getTimeZone() };
+  return { ok: true, v: SCRIPT_VERSION, calendarId: TASK_SOURCE, account: def.getName(), scriptTimeZone: tz_(), calendarTimeZone: def.getTimeZone() };
 }
 
 function pull_(req) {
@@ -1522,7 +1710,7 @@ function pull_(req) {
     } catch (err) {}
   });
 
-  return { ok: true, calendarId: TASK_SOURCE, tasks: tasks, events: events };
+  return { ok: true, v: SCRIPT_VERSION, calendarId: TASK_SOURCE, tasks: tasks, events: events };
 }
 
 // 予定を TASKDOCK に渡す形にする（メインのカレンダーの予定は編集用の情報も付ける）
@@ -1606,7 +1794,7 @@ function push_(req) {
       else if (u.eventId) body.due = null;
       if (!u.done) body.completed = null;
       // Google で作られたタスク（繰り返しなど）は、メモ欄に目印を書き込まない（書くと Google が複製を作るため）
-      if (!u.keepNotes) body.notes = notesWithTag_(u.desc, u.taskId);
+      if (!u.keepNotes) body.notes = notesWithTag_(u.desc);
       var t = null;
       if (u.eventId) {
         try { t = Tasks.Tasks.patch(body, TASKLIST, u.eventId); }
@@ -1615,8 +1803,10 @@ function push_(req) {
           t = null;
         }
       }
+      // Google で作られたタスクが見つからない → 作り直さない（複製のもとになるため）
+      if (!t && u.eventId && u.noCreate) { results.push({ taskId: u.taskId, eventId: u.eventId, ok: true, gone: true }); return; }
       if (!t) {
-        body.notes = notesWithTag_(u.desc, u.taskId);
+        body.notes = notesWithTag_(u.desc);
         if (!u.date) delete body.due;
         t = Tasks.Tasks.insert(body, TASKLIST);
       }
@@ -1626,7 +1816,7 @@ function push_(req) {
     }
   });
 
-  return { ok: true, calendarId: TASK_SOURCE, results: results, deleted: deleted };
+  return { ok: true, v: SCRIPT_VERSION, calendarId: TASK_SOURCE, results: results, deleted: deleted };
 }
 
 // 以前の方式でメインのカレンダーに入れた「タスクの終日予定」を片付ける（1回だけ）
@@ -1852,7 +2042,9 @@ function cleanupLegacy_() {
     const td = today();
     const hr = new Date().getHours();
     $('#hero-greet').textContent = hr < 4 ? 'こんばんは' : hr < 11 ? 'おはようございます' : hr < 18 ? 'こんにちは' : 'こんばんは';
-    $('#hero-date').textContent = fmtDate(td);
+    { const d = new Date(), el = $('#hero-date');
+      el.innerHTML = `<span class="hd-num">${d.getDate()}</span><span class="hd-side"><b>${['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()]}</b><small>${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}</small></span>`;
+      el.setAttribute('aria-label', fmtDate(td)); }
     document.title = 'TASKDOCK';
     renderShiitake();
     renderSchedule();
@@ -2736,6 +2928,14 @@ function cleanupLegacy_() {
         actions: [{ label: '再試行', action: 'g-sync' }, { label: '設定を開く', action: 'notif-settings' }],
       });
     }
+    if (gConnected() && gcal.srvV === 1) {
+      list.push({
+        id: 'gscript-old', icon: '🛠️', title: 'Google 側のスクリプトを新しくしてください',
+        body: 'Settings の「スクリプトを再コピー」で Apps Script に貼り直し、「デプロイを管理」→ 編集 → 新バージョンで更新すると、Google カレンダーのタスクのメモ欄が「td:…」ではなく「TASKDOCK」になります。',
+        createdAt: gcal.lastSync || new Date().toISOString(),
+        actions: [{ label: 'スクリプトをコピー', action: 'g-copy' }],
+      });
+    }
     return list;
   }
   function allNotifs(includeDismissed = false) {
@@ -3100,6 +3300,7 @@ function cleanupLegacy_() {
       gcal.pendingDeletes = [];
     }
     gcal.calendarId = data.calendarId;
+    gcal.srvV = data.v || 1; // Google 側スクリプトの版（2 以上：目印が「TASKDOCK」）
 
     gEvents = gEvents
       // 非表示で読まなかったカレンダーの予定は手元に残す（表示に戻したときにすぐ出せるように）
@@ -3112,6 +3313,39 @@ function cleanupLegacy_() {
     const byEvent = new Map(), byId = new Map();
     db.tasks.forEach(t => { byId.set(t.id, t); if (t.gEventId) byEvent.set(t.gEventId, t); });
     const seen = new Set();
+    const isTdEv = ev => !!(ev.tag || ev.td); // TASKDOCK で作ったタスク（メモ欄に目印あり）
+
+    // 同じ名前・同じ日のタスクが Google に何件もある → TASKDOCK が作った複製を消して 1 件にする
+    const dropLocal = new Set();
+    {
+      const groups = new Map();
+      (data.tasks || []).forEach(ev => {
+        if (gcal.pendingDeletes.includes(ev.id)) return;
+        const R = parseRemote(ev);
+        if (!R.d) return;
+        const k = R.t + '\u0000' + R.d;
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(ev);
+      });
+      groups.forEach(list => {
+        if (list.length < 2 || !list.some(isTdEv)) return; // Google で作ったものどうしは触らない
+        const keep = list.find(ev => !isTdEv(ev)) || list.find(ev => byEvent.has(ev.id)) || list[0];
+        const keepR = parseRemote(keep);
+        list.forEach(ev => {
+          if (ev === keep || !isTdEv(ev)) return;
+          gcal.pendingDeletes.push(ev.id);
+          stats.deduped = (stats.deduped || 0) + 1;
+          const lt = byEvent.get(ev.id);
+          if (!lt) return;
+          byEvent.delete(ev.id);
+          if (byEvent.has(keep.id)) { delete lt.gEventId; dropLocal.add(lt.id); return; } // 手元にも同じタスクがある → 手元の複製も消す
+          lt.gEventId = keep.id;
+          lt.gExt = !isTdEv(keep);
+          lt.gSync = { ...gSnap(lt), t: keepR.t, d: keepR.d, c: keepR.c };
+          byEvent.set(keep.id, lt);
+        });
+      });
+    }
 
     (data.tasks || []).forEach(ev => {
       if (gcal.pendingDeletes.includes(ev.id)) return;
@@ -3133,6 +3367,18 @@ function cleanupLegacy_() {
         }
       }
 
+      // 目印が「TASKDOCK」だけのタスク → 名前と日付が同じで、まだつながっていない手元のタスクと結び直す
+      if (!t && !ev.tag && ev.td) {
+        const cand = db.tasks.find(x => !x.gEventId && !x.gExt && !dropLocal.has(x.id) && x.title === R.t && (x.scheduledDate || null) === R.d);
+        if (cand) {
+          t = cand;
+          t.gEventId = ev.id;
+          t.gSync = { ...gSnap(t), t: R.t, d: R.d, c: R.c };
+          t.gTagged = true;
+          byEvent.set(ev.id, t);
+        }
+      }
+
       // Google で新しく作られた予定 → タスクとして取り込む
       if (!t) {
         const desc = ev.desc || '';
@@ -3146,9 +3392,9 @@ function cleanupLegacy_() {
           status: 'pending',
           scheduledDate: R.d, order: nextOrder(R.d), completedAt: null, createdAt: new Date().toISOString(),
           gEventId: ev.id,
-          gExt: !ev.tag, // Google で作られたタスク（繰り返しなど）→ メモ欄に目印を書かない
+          gExt: !isTdEv(ev), // Google で作られたタスク（繰り返しなど）→ メモ欄に目印を書かない
         };
-        nt.gTagged = !!ev.tag && nt.id === ev.tag;
+        nt.gTagged = !!ev.td && !(ev.tag && gcal.srvV >= 2) || (!!ev.tag && nt.id === ev.tag && gcal.srvV < 2);
         if (R.c) setCompleted(nt, true);
         nt.gSync = { ...gSnap(nt), t: R.t, d: R.d, c: R.c }; // 取り込んだだけで送り返さない
         db.tasks.push(nt);
@@ -3159,8 +3405,9 @@ function cleanupLegacy_() {
 
       // 項目ごとに 3-way マージ：Google 側だけが変わった項目を反映
       seen.add(ev.id);
-      t.gTagged = !!ev.tag && ev.tag === t.id;
-      if (!ev.tag) t.gExt = true;
+      // 目印が付いているか（古い「td:ID」は、新しいスクリプトなら「TASKDOCK」に書き直す）
+      t.gTagged = gcal.srvV >= 2 ? (!!ev.td && !ev.tag) : (!!ev.tag && ev.tag === t.id);
+      if (!isTdEv(ev)) t.gExt = true;
       const S = t.gSync || {};
       const L = gSnap(t);
       const patch = {};
@@ -3179,8 +3426,8 @@ function cleanupLegacy_() {
       if (!t.gEventId || seen.has(t.gEventId)) return;
       const sd = t.gSync && t.gSync.d;
       if (sd ? (sd < range.from || sd > range.to) : (!t.gSync || t.status === 'completed')) return; // 日付なしは未完了だけ（完了は古いと取得しないため）
-      if (snapKey(gSnap(t)) !== snapKey(t.gSync)) { delete t.gEventId; delete t.gSync; } // 手元で編集済み → 作り直す
-      else stats.removed.push(t);
+      if (!t.gExt && snapKey(gSnap(t)) !== snapKey(t.gSync)) { delete t.gEventId; delete t.gSync; } // 手元で編集済み → 作り直す
+      else stats.removed.push(t); // Google で作られたタスクは作り直さない（複製のもとになるため）
     });
     if (stats.removed.length) {
       const n = stats.removed.length;
@@ -3194,6 +3441,7 @@ function cleanupLegacy_() {
       }
     }
 
+    if (dropLocal.size) db.tasks = db.tasks.filter(t => !dropLocal.has(t.id));
     write(KEYS.tasks, db.tasks);
     saveGEvents();
     saveG();
@@ -3207,15 +3455,17 @@ function cleanupLegacy_() {
     db.tasks.forEach(t => {
       if (!t.gEventId && t.scheduledDate && t.scheduledDate < range.from) return; // 古い履歴は送らない
       if (!t.gEventId && !t.scheduledDate && t.status === 'completed') return;   // 完了済みの「いつかやる」は送らない
+      if (!t.gEventId && t.gExt) return; // Google で作られたタスクを TASKDOCK から作り直さない（複製のもとになるため）
       const L = gSnap(t), S = t.gSync || {};
       if (t.gEventId) {
         // Google で作られたタスクは、タイトル・日付・完了が変わったときだけ送る
         const same = t.gExt ? ['t', 'd', 'c'].every(f => (L[f] ?? null) === (S[f] ?? null)) : snapKey(L) === snapKey(t.gSync);
-        if (same) return;
+        const fixNotes = !t.gExt && !t.gTagged && gcal.srvV >= 2; // 古い目印（td:ID）を「TASKDOCK」に書き直す
+        if (same && !fixNotes) return;
       }
       // メモ欄（目印）を書き直すのは、TASKDOCK で作ったタスクの初回・プロジェクトや作業種類が変わったときだけ
       const keepNotes = !!t.gEventId && (!!t.gExt || (!!t.gTagged && L.p === S.p && L.w === S.w));
-      upserts.push({ taskId: t.id, eventId: t.gEventId || null, title: gEventTitle(t), date: t.scheduledDate || null, desc: gDesc(t), done: t.status === 'completed', keepNotes, snap: L });
+      upserts.push({ taskId: t.id, eventId: t.gEventId || null, title: gEventTitle(t), date: t.scheduledDate || null, desc: gDesc(t), done: t.status === 'completed', keepNotes, noCreate: !!t.gExt, snap: L });
     });
     return { upserts, deletes: [...new Set(deletes)], unlink };
   }
@@ -3231,6 +3481,7 @@ function cleanupLegacy_() {
       (res.results || []).forEach(r => {
         if (!r.ok) { failed++; return; }
         const item = batch.find(u => u.taskId === r.taskId);
+        if (r.gone) { db.tasks = db.tasks.filter(x => x.id !== r.taskId); return; } // Google で消えていた（Google で作ったタスク）
         const t = findTask(r.taskId);
         if (!t) { gcal.pendingDeletes.push(r.eventId); return; } // 送信中に削除された
         if (t.gEventId !== r.eventId) t.gExt = false; // 作り直した（新しく入れた）ものは TASKDOCK のタスク
@@ -3298,6 +3549,7 @@ function cleanupLegacy_() {
         st.imported ? `${st.imported} 件取り込み` : '',
         st.updated ? `${st.updated} 件の変更を反映` : '',
         st.removed.length ? `${st.removed.length} 件を削除` : '',
+        st.deduped ? `重複していた ${st.deduped} 件をまとめました` : '',
       ].filter(Boolean);
       if (st.removed.length) {
         const removed = st.removed;
