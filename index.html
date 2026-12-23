@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f6f3">
-<title>TASKDOCK</title>
+<title>hibi</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="TASKDOCK">
+<meta name="apple-mobile-web-app-title" content="hibi">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1f1f'/%3E%3Crect x='8' y='9' width='16' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='8' y='15' width='11' height='3' rx='1.5' fill='%23fff' opacity='.7'/%3E%3Crect x='8' y='21' width='7' height='3' rx='1.5' fill='%23fff' opacity='.45'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -955,7 +955,7 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
 .header { border-bottom: 1px solid var(--ink); }
 .header::before { background: rgba(247,246,243,.92); }
 .brand-mark { border-radius: 0; background: var(--ink); }
-.brand-name { font-family: var(--latin); font-weight: 700; letter-spacing: .28em; font-size: 12px; }
+.brand-name { font-family: var(--latin); font-weight: 700; letter-spacing: .1em; font-size: 17px; line-height: 1; }
 .brand-ver { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 0; font-family: var(--latin); }
 .nav { gap: 0; }
 .nav-btn {
@@ -1088,7 +1088,7 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
   <div class="header-inner">
     <div class="brand">
       <div class="brand-mark" data-icon="logo"></div>
-      <span class="brand-name">TASKDOCK</span>
+      <span class="brand-name">hibi</span>
       <button class="brand-ver" id="brand-ver" data-action="show-changelog" title="更新履歴を見る">v0</button>
     </div>
     <div class="header-right">
@@ -1277,7 +1277,7 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
 
       <div class="card" id="evtype-card">
         <div class="set-title">予定の種類とテンプレート</div>
-        <div class="set-desc">TASKDOCK から Google カレンダーに予定を入れるときに使います。種類の色は Google カレンダーの予定の色にも反映されます。</div>
+        <div class="set-desc">hibi から Google カレンダーに予定を入れるときに使います。種類の色は Google カレンダーの予定の色にも反映されます。</div>
         <div class="set-sub">種類</div>
         <div class="set-list" id="evtype-list"></div>
         <div class="set-add">
@@ -1294,7 +1294,7 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
         <div class="set-head-row">
           <div>
             <div class="set-title">Google カレンダー連携</div>
-            <div class="set-desc">タスクを Google のタスク（カレンダーにチェックボックス付きで表示）に書き込み、Google の予定を TASKDOCK に表示します。</div>
+            <div class="set-desc">タスクを Google のタスク（カレンダーにチェックボックス付きで表示）に書き込み、Google の予定を hibi に表示します。</div>
           </div>
           <span class="g-badge" id="g-badge">未接続</span>
         </div>
@@ -1302,7 +1302,7 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
         <div id="g-setup">
           <div class="g-code-box">
             <div class="step-t">ほかの端末でもう連携している場合</div>
-            <div class="step-d">PC の TASKDOCK の Settings にある「接続コードをコピー」で出たコードを貼り付けると、同じ Google カレンダーにつながります（下の手順は不要です）。</div>
+            <div class="step-d">PC の hibi の Settings にある「接続コードをコピー」で出たコードを貼り付けると、同じ Google カレンダーにつながります（下の手順は不要です）。</div>
             <div class="set-add">
               <input class="input" id="g-conn-code" placeholder="TASKDOCK-CONNECT:…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="接続コード">
               <button class="btn btn-primary" data-action="g-code-connect">接続</button>
@@ -1349,12 +1349,12 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
           <div class="g-cals" id="g-cals"></div>
           <ul class="g-rules">
             <li><b>タスク → Google</b><span>日付のあるタスクを Google のタスク（ToDo リスト「マイタスク」）に登録します。カレンダーにタスクとして表示され、完了のチェックも連動します。</span></li>
-            <li><b>Google → タスク</b><span>Google カレンダーや ToDo リストで日付付きのタスクを作ったり、日付・タイトル・完了を変えたりすると、TASKDOCK に反映されます。</span></li>
+            <li><b>Google → タスク</b><span>Google カレンダーや ToDo リストで日付付きのタスクを作ったり、日付・タイトル・完了を変えたりすると、hibi に反映されます。</span></li>
             <li><b>Google の予定</b><span>ほかのカレンダーの予定は、タスク一覧とカレンダーに表示します。</span></li>
           </ul>
           <div class="g-foot">
             <button class="linkish" data-action="g-copy">スクリプトを再コピー</button>
-            <button class="linkish" data-action="g-code-copy" title="携帯など、ほかの端末の TASKDOCK をつなぐためのコード（合言葉入り・人に見せない）">接続コードをコピー</button>
+            <button class="linkish" data-action="g-code-copy" title="携帯など、ほかの端末の hibi をつなぐためのコード（合言葉入り・人に見せない）">接続コードをコピー</button>
             <button class="btn btn-outline btn-sm danger-text" data-action="g-disconnect">連携を解除</button>
           </div>
         </div>
@@ -1388,7 +1388,7 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
         </div>
       </div>
 
-      <p class="footnote" id="footnote-ver">TASKDOCK — 時間で、今日を見る。</p>
+      <p class="footnote" id="footnote-ver">hibi — 時間で、今日を見る。</p>
     </div>
   </section>
 </main>
@@ -1403,6 +1403,9 @@ body { font-family: 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-seri
   /* ================= Constants ================= */
   // バージョン：新しい機能を足したら先頭に追加して上げる
   const CHANGELOG = [
+    { v: '1.21', date: '2026-12-23', items: [
+      '名前を TASKDOCK から hibi に変更（中のデータ・連携・接続コードはそのまま使えます）',
+    ] },
     { v: '1.20', date: '2026-12-20', items: [
       'Google カレンダーのタスクのメモ欄を「td:…」の記号から「TASKDOCK」に（Google 側のスクリプトの更新が必要）',
       'Google で作った繰り返しのタスクが、TASKDOCK から何件も複製される問題を修正',
@@ -2045,7 +2048,7 @@ function cleanupLegacy_() {
     { const d = new Date(), el = $('#hero-date');
       el.innerHTML = `<span class="hd-num">${d.getDate()}</span><span class="hd-side"><b>${['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getDay()]}</b><small>${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}</small></span>`;
       el.setAttribute('aria-label', fmtDate(td)); }
-    document.title = 'TASKDOCK';
+    document.title = 'hibi';
     renderShiitake();
     renderSchedule();
     renderSalesChip();
@@ -2569,7 +2572,7 @@ function cleanupLegacy_() {
         + `<div class="ev-ro-title">${esc(event.title || '（タイトルなし）')}</div><div class="ev-ro-when">${when}</div>`
         + (event.loc ? `<div class="ev-ro-line">📍 ${esc(event.loc)}</div>` : '')
         + (event.desc ? `<div class="ev-ro-desc">${esc(event.desc)}</div>` : '')
-        + `<p class="g-msg">${event.rec ? '繰り返しの予定は Google カレンダーで編集してください。' : `「${esc(event.cal)}」の予定は TASKDOCK からは編集できません。`}</p></div>`
+        + `<p class="g-msg">${event.rec ? '繰り返しの予定は Google カレンダーで編集してください。' : `「${esc(event.cal)}」の予定は hibi からは編集できません。`}</p></div>`
         + `<div class="modal-foot"><button class="btn btn-outline" data-action="ev-close">閉じる</button></div></div>`;
     } else {
       const tplChips = !event && evTemplates.length
@@ -3163,7 +3166,7 @@ function cleanupLegacy_() {
     bad_request: 'リクエストを読み取れませんでした。',
     unknown_action: 'スクリプトが古い可能性があります。最新のスクリプトを貼り直して再デプロイしてください。',
     not_found: 'その予定が Google カレンダーに見つかりませんでした（すでに削除されたかもしれません）。',
-    is_task: 'これは TASKDOCK のタスクなので、タスクとして編集してください。',
+    is_task: 'これは hibi のタスクなので、タスクとして編集してください。',
     recurring: '繰り返しの予定は Google カレンダーで編集してください。',
   };
   let gBusy = false, gQueued = false, gTimer = null, gLastRange = null;
@@ -3431,7 +3434,7 @@ function cleanupLegacy_() {
     });
     if (stats.removed.length) {
       const n = stats.removed.length;
-      const ok = n < 5 || confirm(`Google カレンダーで ${n} 件のタスクが削除されています。\nTASKDOCK からも削除しますか？\n（キャンセルすると Google カレンダーに戻します）`);
+      const ok = n < 5 || confirm(`Google カレンダーで ${n} 件のタスクが削除されています。\nhibi からも削除しますか？\n（キャンセルすると Google カレンダーに戻します）`);
       if (ok) {
         const ids = new Set(stats.removed.map(t => t.id));
         db.tasks = db.tasks.filter(t => !ids.has(t.id));
@@ -3603,7 +3606,7 @@ function cleanupLegacy_() {
       $('#g-error').textContent = gcal.lastError || '';
       $('#g-tz').textContent = gcal.tzWarn || '';
       $('#g-cals').innerHTML = gcal.knownCals.length
-        ? `<div class="g-cals-title">TASKDOCK に表示するカレンダー</div>` + gcal.knownCals.map(c => `<div class="g-cal-row"><label class="g-cal"><input type="checkbox" data-gcal-toggle="${esc(c.name)}"${gcal.hiddenCals.includes(c.name) ? '' : ' checked'}>${esc(c.name)}</label><label class="swatch" style="background:${calColor(c.name)}" title="色を変更"><input type="color" value="${calColor(c.name)}" data-cal-color="${esc(c.name)}" aria-label="${esc(c.name)}の色"></label>`
+        ? `<div class="g-cals-title">hibi に表示するカレンダー</div>` + gcal.knownCals.map(c => `<div class="g-cal-row"><label class="g-cal"><input type="checkbox" data-gcal-toggle="${esc(c.name)}"${gcal.hiddenCals.includes(c.name) ? '' : ' checked'}>${esc(c.name)}</label><label class="swatch" style="background:${calColor(c.name)}" title="色を変更"><input type="color" value="${calColor(c.name)}" data-cal-color="${esc(c.name)}" aria-label="${esc(c.name)}の色"></label>`
           + `<label class="g-cal-dinner" title="夕方（${DINNER_FROM}時）以降に始まる予定だけ表示します"><input type="checkbox" data-gcal-dinner="${esc(c.name)}"${gcal.dinnerOnly.includes(c.name) ? ' checked' : ''}>ディナーの時間だけ（${DINNER_FROM}時〜）</label></div>`).join('')
         : '';
     } else {
@@ -3674,7 +3677,7 @@ function cleanupLegacy_() {
     });
     if (!extra.length) { toast('重複しているタスクはありません'); return; }
     const nGroups = Object.values(groups).filter(g => g.length > 1).length;
-    if (!confirm(`同じ名前・同じ日のタスクが ${nGroups} 組あり、余分が ${extra.length} 件あります。\n1件ずつ残して、余分を TASKDOCK と Google のタスクから消します。よろしいですか？`)) return;
+    if (!confirm(`同じ名前・同じ日のタスクが ${nGroups} 組あり、余分が ${extra.length} 件あります。\n1件ずつ残して、余分を hibi と Google のタスクから消します。よろしいですか？`)) return;
     const ids = new Set(extra.map(t => t.id));
     extra.forEach(t => { if (t.gEventId) gcal.pendingDeletes.push(t.gEventId); });
     db.tasks = db.tasks.filter(t => !ids.has(t.id));
@@ -3703,7 +3706,7 @@ function cleanupLegacy_() {
   async function importData(file) {
     let pkg;
     try { pkg = JSON.parse(await file.text()); } catch (e) { pkg = null; }
-    if (!pkg || pkg.app !== 'TASKDOCK' || !pkg.data || typeof pkg.data !== 'object') { toast('TASKDOCK の書き出しファイルではありません'); return; }
+    if (!pkg || pkg.app !== 'TASKDOCK' || !pkg.data || typeof pkg.data !== 'object') { toast('hibi の書き出しファイルではありません'); return; }
     const tasks = (() => { try { return JSON.parse(pkg.data.taskdock_tasks || '[]').length; } catch (e) { return 0; } })();
     if (!confirm(`書き出したデータ（${(pkg.exportedAt || '').slice(0, 10)}・タスク ${tasks} 件）を読み込みます。\nこのアプリの今のデータは置き換わります。よろしいですか？`)) return;
     Object.keys(localStorage).filter(k => k.startsWith('taskdock_')).forEach(k => localStorage.removeItem(k));
@@ -3717,7 +3720,7 @@ function cleanupLegacy_() {
     const text = CODE_PREFIX + btoa(unescape(encodeURIComponent(JSON.stringify({ u: gcal.url, k: gcal.key, m: minaCfg() }))));
     let ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { ok = false; }
-    toast(ok ? '接続コードをコピーしました。携帯の TASKDOCK の Settings に貼り付けてください' : 'コピーできませんでした');
+    toast(ok ? '接続コードをコピーしました。携帯の hibi の Settings に貼り付けてください' : 'コピーできませんでした');
   }
   async function gConnectByCode() {
     const input = $('#g-conn-code'), msg = $('#g-code-msg');
@@ -3733,7 +3736,7 @@ function cleanupLegacy_() {
       if (!info || !/^https:\/\/script\.google\.com\//.test(info.u) || !/^[0-9a-f]{16,}$/.test(info.k)) throw 0;
     } catch (e) {
       msg.className = 'g-msg error';
-      msg.textContent = `接続コードを読み取れませんでした（貼り付けた文字数：${input.value.length}）。Mac の TASKDOCK で「接続コードをコピー」したものを、そのまま貼り付けてください。`;
+      msg.textContent = `接続コードを読み取れませんでした（貼り付けた文字数：${input.value.length}）。Mac の hibi で「接続コードをコピー」したものを、そのまま貼り付けてください。`;
       return;
     }
     const prevKey = gcal.key;
@@ -4514,7 +4517,7 @@ function cleanupLegacy_() {
     if (t.scheduledDate !== date) moveTask(t.id, date, null);
     renderAll();
     if (!gConnected()) { toast('タスクを移しました（時間に入れるには Google カレンダー連携が必要です）'); return; }
-    const payload = { title: t.title, allDay: false, date, start: `${date}T${qTime(q)}`, end: `${date}T${qTime(Math.min(95, q + 4))}`, loc: '', desc: 'TASKDOCK のタスクから作成', type: 'task', colorId: '3' }; // Google の色にワインがないので一番近いブドウ
+    const payload = { title: t.title, allDay: false, date, start: `${date}T${qTime(q)}`, end: `${date}T${qTime(Math.min(95, q + 4))}`, loc: '', desc: 'hibi のタスクから作成', type: 'task', colorId: '3' }; // Google の色にワインがないので一番近いブドウ
     try {
       const res = await gCall('createEvent', { event: payload });
       gEvents.push(normalizeGEvent(res.event));
@@ -4618,7 +4621,7 @@ function cleanupLegacy_() {
   // バージョンと更新履歴
   $('#brand-ver').textContent = `v${APP_VERSION}`;
   $('#set-ver').textContent = `v${APP_VERSION}`;
-  $('#footnote-ver').textContent = `TASKDOCK v${APP_VERSION} — 時間で、今日を見る。`;
+  $('#footnote-ver').textContent = `hibi v${APP_VERSION} — 時間で、今日を見る。`;
   $('#import-file').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; if (f) importData(f); });
   $('#changelog').innerHTML = CHANGELOG.map(c => `<li><b>v${c.v}</b><small>${c.date}</small><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('');
 
@@ -4687,7 +4690,7 @@ function cleanupLegacy_() {
   }
   try {
     const from = sessionStorage.getItem('taskdock_updatedFrom');
-    if (from) { sessionStorage.removeItem('taskdock_updatedFrom'); if (from !== APP_VERSION) setTimeout(() => toast(`TASKDOCK を v${APP_VERSION} に更新しました（更新履歴は左上のバージョンから）`), 800); }
+    if (from) { sessionStorage.removeItem('taskdock_updatedFrom'); if (from !== APP_VERSION) setTimeout(() => toast(`hibi を v${APP_VERSION} に更新しました（更新履歴は左上のバージョンから）`), 800); }
   } catch (e) {}
   checkUpdate();
   setInterval(checkUpdate, 2 * 60 * 1000);
